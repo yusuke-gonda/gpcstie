@@ -1047,7 +1047,6 @@ body{ font-size:14px; }
     <div class="product-grid" id="productGrid" aria-live="polite"></div>
 
     <article class="product-card product-card--custom">
-      <div class="product-image"><span class="product-badge badge-new">BESPOKE</span><div class="gal"><img src="/images/shop/3rd-1100-single-4.webp" alt="3RDパレットの脚（カップ）" width="960" height="640" loading="lazy" decoding="async"></div></div>
       <div class="product-info">
         <div class="product-cat">CUSTOM ORDER</div>
         <h2 class="product-name"><span class="i18n-ja">カスタムサイズ・大口のご注文</span><span class="i18n-en">Custom sizes &amp; volume orders</span></h2>
@@ -1165,9 +1164,10 @@ body{ font-size:14px; }
 .add-btn:hover{ background: var(--teal); }
 .line-sub{ margin-top: 10px; font-size: 12px; color: var(--ink-soft); min-height: 1.2em; }
 
-.product-card--custom{ margin-top: 36px; flex-direction: row; }
+.product-card--custom{ margin-top: 36px; flex-direction: row; border-left: 3px solid var(--navy); }
 .product-card--custom .product-image{ flex: 0 0 38%; aspect-ratio: 3/2; }
 .product-card--custom .product-info{ justify-content:center; padding: 36px 48px; }
+.product-card--custom:hover{ transform:none; }
 .product-card--custom .product-desc{ flex-grow:0; max-width: 44em; }
 .custom-cta{ align-self:flex-start; display:inline-flex; gap:10px; padding: 13px 26px; border:1px solid var(--navy); color: var(--navy); font-size: 13px; letter-spacing: .12em; transition: all .4s ease; }
 .custom-cta:hover{ background: var(--navy); color:#fff; }
