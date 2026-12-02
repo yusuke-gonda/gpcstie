@@ -1043,9 +1043,9 @@ body{ font-size:14px; }
     <div class="product-grid" id="productGrid" aria-live="polite"></div>
 
     <article class="product-card product-card--custom">
-      <div class="product-image"><span class="product-badge badge-new">BESPOKE</span><div class="gal"><img src="/images/shop/3rd-b-4.webp" alt="カスタムサイズの3RDパレット" width="960" height="640" loading="lazy" decoding="async"></div></div>
+      <div class="product-image"><span class="product-badge badge-new">BESPOKE</span><div class="gal"><img src="/images/shop/3rd-1100-single-4.webp" alt="3RDパレットの脚（カップ）" width="960" height="640" loading="lazy" decoding="async"></div></div>
       <div class="product-info">
-        <div class="product-cat">PRODUCT 04 · CUSTOM</div>
+        <div class="product-cat">CUSTOM ORDER</div>
         <h2 class="product-name"><span class="i18n-ja">カスタムサイズ・大口のご注文</span><span class="i18n-en">Custom sizes &amp; volume orders</span></h2>
         <p class="product-desc"><span class="i18n-ja">オーダーメイドサイズ、1回500枚を超える大口、沖縄・離島への配送は個別にお見積りします。担当者が最適な仕様と配送方法をご提案します。</span><span class="i18n-en">Bespoke sizes, orders over 500 units, and delivery to Okinawa or remote islands are quoted individually. Our team will propose the best specification and delivery method.</span></p>
         <a class="custom-cta" href="/contact.html"><span class="i18n-ja">お見積りを依頼する</span><span class="i18n-en">Request a quotation</span> <span aria-hidden="true">→</span></a>
@@ -1141,6 +1141,7 @@ body{ font-size:14px; }
 .product-info{ padding: 28px 28px 30px; display:flex; flex-direction:column; flex-grow:1; }
 .product-cat{ font-family: var(--serif-display); font-style: italic; font-size: 11px; color: var(--teal-dark); letter-spacing: .25em; margin-bottom: 10px; }
 .product-name{ font-family: var(--serif-jp); font-size: 20px; font-weight: 500; color: var(--navy); line-height: 1.4; letter-spacing:.02em; margin: 0 0 6px; }
+.product-variant{ font-size: 15px; color: var(--teal-dark); letter-spacing: .06em; margin: 0 0 8px; }
 .product-name-en{ font-family: var(--serif-display); font-style: italic; font-size: 14px; color: var(--ink-soft); margin-bottom: 14px; }
 .product-desc{ font-size: 13px; color: var(--ink-soft); line-height: 1.9; margin: 0 0 18px; flex-grow:1; }
 .product-specs{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 22px; }
@@ -1250,6 +1251,7 @@ const art = k => (document.querySelector(`template[data-art="${k}"]`)?.innerHTML
 
 let state = { items: {}, pref: '' };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') state = { items: s.items || {}, pref: s.pref || '' }; } catch (e) {}
+for (const id of Object.keys(state.items)) if (!PRODUCTS.some(p => p.id === id)) delete state.items[id];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 const clampQty = (p, v) => Math.max(1, Math.min(p.maxQty, Math.floor(Number(v)) || 1));
 
@@ -1262,7 +1264,8 @@ $('productGrid').innerHTML = PRODUCTS.map(p => `
       <div class="gal-dots">${p.images.map((_, i) => `<span${i ? '' : ' class="on"'}></span>`).join('')}</div></div>
     <div class="product-info">
       <div class="product-cat">${p.cat}</div>
-      <h2 class="product-name">${bi(p.nameJa, p.nameEn)}</h2>
+      <h2 class="product-name">${bi(p.nameJa.split('（')[0], p.nameEn.split(' — ')[0])}</h2>
+      <div class="product-variant">${bi((p.nameJa.split('（')[1] || '').replace('）', '').replace('　', ' ／ '), (p.nameEn.split(' — ')[1] || '').replace(', ', ' / '))}</div>
       <div class="product-name-en i18n-ja">${p.nameEn}</div>
       <p class="product-desc">${bi(p.descJa, p.descEn)}</p>
       <div class="product-specs">${p.specsJa.map((s, i) => `<span>${bi(s, p.specsEn[i])}</span>`).join('')}</div>

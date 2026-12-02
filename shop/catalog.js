@@ -8,39 +8,73 @@
 
 export const CURRENCY = 'JPY';
 
+// 価格・送料単位は【仮】。正式価格をいただき次第差し替え。
 export const PRODUCTS = [
   {
-    id: '3rd-new',
-    nameJa: '3RDパレット（新品）', nameEn: '3RD Pallet — Brand New',
-    cat: 'PRODUCT 01 · NEW', badge: 'NEW', badgeClass: 'badge-new',
+    id: '3rd-1100-single',
+    nameJa: '3RDパレット（1100×1100　シングルタイプ）', nameEn: '3RD Pallet — 1100×1100, Single Deck',
+    cat: '3RD · 1100×1100 · SINGLE', badge: 'SINGLE', badgeClass: 'badge-new',
     price: 1800, unitJa: '枚', unitEn: 'pc',
     shipUnits: 1, maxQty: 500, step: 1,
-    descJa: '世界初の取り外し可能カップ・サドル特許を採用した組立式パレット。燻蒸不要・最大積載2トン・100%リサイクル対応。',
-    descEn: 'Knock-down pallet with the world-first removable cup & saddle patent. No fumigation, 2-ton load, 100% recyclable.',
-    specsJa: ['燻蒸不要', '2T積載', '100%リサイクル'], specsEn: ['No fumigation', '2-ton load', '100% recyclable'],
-    images: ['3rd-a-1','3rd-a-2','3rd-b-1','3rd-a-3','3rd-a-5']
+    descJa: '面材1枚に脚（カップ）5個を取り付けた、軽く扱いやすいタイプ。取り外し可能なカップ・サドルの特許構造で、燻蒸不要・100%リサイクル対応。',
+    descEn: 'One deck board on 5 removable cup legs — light and easy to handle. Patented removable cup & saddle design, no fumigation, 100% recyclable.',
+    specsJa: ['1100×1100', '面材1枚', '脚5個', '燻蒸不要'], specsEn: ['1100×1100', '1 deck board', '5 legs', 'No fumigation'],
+    images: ['3rd-1100-single-1', '3rd-1100-single-2', '3rd-1100-single-3', '3rd-1100-single-4']
   },
   {
-    id: '3rd-used',
-    nameJa: '3RDパレット（中古）', nameEn: '3RD Pallet — Pre-Owned',
-    cat: 'PRODUCT 02 · USED', badge: 'USED · POPULAR', badgeClass: 'badge-used',
-    price: 700, unitJa: '枚', unitEn: 'pc',
+    id: '3rd-1100-sand',
+    nameJa: '3RDパレット（1100×1100　サンドタイプ）', nameEn: '3RD Pallet — 1100×1100, Sandwich Type',
+    cat: '3RD · 1100×1100 · SANDWICH', badge: 'SANDWICH', badgeClass: 'badge-used',
+    price: 1800, unitJa: '枚', unitEn: 'pc',
     shipUnits: 1, maxQty: 500, step: 1,
-    descJa: '完全循環モデルから戻ってきた検品済みの良品中古。機能・性能はそのままに、新品の半額以下で導入できます。',
-    descEn: 'Inspected pallets returned through our circular model — full performance at less than half the new price.',
-    specsJa: ['検品済み', '2T積載', '循環再販品'], specsEn: ['Inspected', '2-ton load', 'Circular resale'],
-    images: ['3rd-b-1','3rd-b-2','3rd-a-1','3rd-b-3','3rd-b-5']
+    descJa: '上下2枚の面材で脚（カップ）5個を挟んだサンドタイプ。取り外し可能なカップ・サドルの特許構造で、燻蒸不要・100%リサイクル対応。',
+    descEn: '5 cup legs sandwiched between top and bottom deck boards. Patented removable cup & saddle design, no fumigation, 100% recyclable.',
+    specsJa: ['1100×1100', '面材2枚（上下）', '脚5個', '燻蒸不要'], specsEn: ['1100×1100', '2 deck boards', '5 legs', 'No fumigation'],
+    images: ['3rd-1100-sand-1', '3rd-1100-sand-2', '3rd-1100-sand-3']
   },
   {
-    id: 'mitsuba-used',
-    nameJa: '三つ葉パレット（中古）', nameEn: 'Mitsuba Pallet — Pre-Owned',
-    cat: 'PRODUCT 03 · USED', badge: 'SPECIALTY', badgeClass: 'badge-popular',
+    id: '3rd-euro-single',
+    nameJa: '3RDパレット（ユーロサイズ　シングルタイプ）', nameEn: '3RD Pallet — Euro size, Single Deck',
+    cat: '3RD · EURO · SINGLE', badge: 'SINGLE', badgeClass: 'badge-new',
+    price: 1800, unitJa: '枚', unitEn: 'pc',
+    shipUnits: 1, maxQty: 500, step: 1,
+    descJa: '面材1枚に脚（カップ）6個を取り付けた、軽く扱いやすいタイプ。取り外し可能なカップ・サドルの特許構造で、燻蒸不要・100%リサイクル対応。',
+    descEn: 'One deck board on 6 removable cup legs — light and easy to handle. Patented removable cup & saddle design, no fumigation, 100% recyclable.',
+    specsJa: ['ユーロサイズ', '面材1枚', '脚6個', '燻蒸不要'], specsEn: ['Euro size', '1 deck board', '6 legs', 'No fumigation'],
+    images: ['3rd-euro-single-1', '3rd-euro-single-2', '3rd-euro-single-3']
+  },
+  {
+    id: '3rd-euro-sand',
+    nameJa: '3RDパレット（ユーロサイズ　サンドタイプ）', nameEn: '3RD Pallet — Euro size, Sandwich Type',
+    cat: '3RD · EURO · SANDWICH', badge: 'SANDWICH', badgeClass: 'badge-used',
+    price: 1800, unitJa: '枚', unitEn: 'pc',
+    shipUnits: 1, maxQty: 500, step: 1,
+    descJa: '上下2枚の面材で脚（カップ）6個を挟んだサンドタイプ。取り外し可能なカップ・サドルの特許構造で、燻蒸不要・100%リサイクル対応。',
+    descEn: '6 cup legs sandwiched between top and bottom deck boards. Patented removable cup & saddle design, no fumigation, 100% recyclable.',
+    specsJa: ['ユーロサイズ', '面材2枚（上下）', '脚6個', '燻蒸不要'], specsEn: ['Euro size', '2 deck boards', '6 legs', 'No fumigation'],
+    images: ['3rd-euro-sand-1', '3rd-euro-sand-2', '3rd-euro-sand-3']
+  },
+  {
+    id: 'mitsuba-single',
+    nameJa: '三つ葉パレット（シングルタイプ）', nameEn: 'Mitsuba Pallet — Single Deck',
+    cat: 'MITSUBA · SINGLE', badge: 'SINGLE', badgeClass: 'badge-new',
     price: 5000, unitJa: '式', unitEn: 'set',
     shipUnits: 3, maxQty: 100, step: 1,
-    descJa: 'ドラム缶・タイヤ専用の特許パレット。20ftコンテナで16缶→72缶へ、積み込み時間も80%削減。',
-    descEn: 'Patented pallet for drums and tires. From 16 to 72 drums per 20ft container, with 80% less loading time.',
-    specsJa: ['積載効率150%UP', 'ドラム缶・タイヤ', '2段積み可'], specsEn: ['+150% load efficiency', 'Drums & tires', 'Stackable'],
-    images: ['mitsuba-1','mitsuba-2','mitsuba-3','mitsuba-4','mitsuba-5']
+    descJa: '面材1枚の三つ葉型特許パレット。ドラム缶・タイヤ専用設計で、20ftコンテナの積載数を16缶から72缶へ、積み込み時間も80%削減。',
+    descEn: 'Single-deck patented trefoil pallet for drums and tires — from 16 to 72 drums per 20ft container, with 80% less loading time.',
+    specsJa: ['面材1枚', 'ドラム缶・タイヤ', '積載効率150%UP'], specsEn: ['1 deck board', 'Drums & tires', '+150% load efficiency'],
+    images: ['mitsuba-single-1', 'mitsuba-single-2', 'mitsuba-single-3']
+  },
+  {
+    id: 'mitsuba-sand',
+    nameJa: '三つ葉パレット（サンドタイプ）', nameEn: 'Mitsuba Pallet — Sandwich Type',
+    cat: 'MITSUBA · SANDWICH', badge: 'SANDWICH', badgeClass: 'badge-used',
+    price: 5000, unitJa: '式', unitEn: 'set',
+    shipUnits: 3, maxQty: 100, step: 1,
+    descJa: '上下2枚の面材の三つ葉型特許パレット。ドラム缶・タイヤ専用設計で、20ftコンテナの積載数を16缶から72缶へ、積み込み時間も80%削減。',
+    descEn: 'Sandwich-type patented trefoil pallet for drums and tires — from 16 to 72 drums per 20ft container, with 80% less loading time.',
+    specsJa: ['面材2枚（上下）', 'ドラム缶・タイヤ', '積載効率150%UP'], specsEn: ['2 deck boards', 'Drums & tires', '+150% load efficiency'],
+    images: ['mitsuba-sand-1', 'mitsuba-sand-2', 'mitsuba-sand-3']
   }
 ];
 
