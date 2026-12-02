@@ -18,7 +18,7 @@ export const PRODUCTS = [
     descJa: '世界初の取り外し可能カップ・サドル特許を採用した組立式パレット。燻蒸不要・最大積載2トン・100%リサイクル対応。',
     descEn: 'Knock-down pallet with the world-first removable cup & saddle patent. No fumigation, 2-ton load, 100% recyclable.',
     specsJa: ['燻蒸不要', '2T積載', '100%リサイクル'], specsEn: ['No fumigation', '2-ton load', '100% recyclable'],
-    art: 'pallet-new'
+    images: ['3rd-a-1','3rd-a-2','3rd-b-1','3rd-a-3','3rd-a-5']
   },
   {
     id: '3rd-used',
@@ -29,7 +29,7 @@ export const PRODUCTS = [
     descJa: '完全循環モデルから戻ってきた検品済みの良品中古。機能・性能はそのままに、新品の半額以下で導入できます。',
     descEn: 'Inspected pallets returned through our circular model — full performance at less than half the new price.',
     specsJa: ['検品済み', '2T積載', '循環再販品'], specsEn: ['Inspected', '2-ton load', 'Circular resale'],
-    art: 'pallet-used'
+    images: ['3rd-b-1','3rd-b-2','3rd-a-1','3rd-b-3','3rd-b-5']
   },
   {
     id: 'mitsuba-used',
@@ -40,7 +40,7 @@ export const PRODUCTS = [
     descJa: 'ドラム缶・タイヤ専用の特許パレット。20ftコンテナで16缶→72缶へ、積み込み時間も80%削減。',
     descEn: 'Patented pallet for drums and tires. From 16 to 72 drums per 20ft container, with 80% less loading time.',
     specsJa: ['積載効率150%UP', 'ドラム缶・タイヤ', '2段積み可'], specsEn: ['+150% load efficiency', 'Drums & tires', 'Stackable'],
-    art: 'mitsuba'
+    images: ['mitsuba-1','mitsuba-2','mitsuba-3','mitsuba-4','mitsuba-5']
   }
 ];
 
