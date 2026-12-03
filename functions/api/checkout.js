@@ -38,10 +38,10 @@ export async function onRequestPost({ request, env }) {
     order: {
       location_id: env.SQUARE_LOCATION_ID,
       line_items: q.lines.map(l => ({
-        name: l.product.nameJa,
+        name: l.nameJa,
         quantity: String(l.qty),
         base_price_money: money(l.unit),
-        note: `税込単価 ¥${l.unit.toLocaleString('ja-JP')} / ${l.product.unitJa}（税別 ¥${l.product.price.toLocaleString('ja-JP')}）`
+        note: `税込単価 ¥${l.unit.toLocaleString('ja-JP')} / ${l.product.unitJa}（税別 ¥${l.option.price.toLocaleString('ja-JP')}）`
       }))
     },
     checkout_options: {

@@ -1150,6 +1150,10 @@ body{ font-size:14px; }
 .product-specs{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 22px; }
 .product-specs span{ font-size: 11px; color: var(--teal-dark); padding: 4px 10px; background: rgba(11,140,140,.06); letter-spacing:.05em; }
 .product-buy{ border-top:1px solid var(--line); padding-top: 20px; }
+.opt-row{ display:flex; gap:8px; margin-bottom:16px; }
+.opt{ flex:1; padding:9px 8px; border:1px solid var(--line); background:#fff; color: var(--ink-soft); font-family: var(--serif-jp); font-size:12.5px; letter-spacing:.06em; cursor:pointer; transition: all .3s ease; }
+.opt:hover{ border-color: var(--teal); color: var(--teal-dark); }
+.opt.on{ border-color: var(--navy); background: var(--navy); color:#fff; }
 .price-line{ display:flex; align-items:baseline; gap:8px; margin-bottom: 16px; }
 .price-value{ font-family: var(--serif-display); font-size: 34px; font-weight: 500; color: var(--teal); line-height:1; }
 .price-unit{ font-size: 12.5px; color: var(--ink-soft); }
@@ -1245,7 +1249,7 @@ html[lang="en"] .cart-close{ }
 </style>
 
 <script type="module">
-import { PRODUCTS, PREFECTURES, SHIPPING_REGIONS, quote, priceInc } from '/shop/catalog.js';
+import { PRODUCTS, PREFECTURES, SHIPPING_REGIONS, quote, inc, findOption, lineName } from '/shop/catalog.js';
 
 const KEY = 'gpc-cart-v1';
 const $ = id => document.getElementById(id);
@@ -1256,7 +1260,8 @@ const art = k => (document.querySelector(`template[data-art="${k}"]`)?.innerHTML
 
 let state = { items: {}, pref: '' };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') state = { items: s.items || {}, pref: s.pref || '' }; } catch (e) {}
-for (const id of Object.keys(state.items)) if (!PRODUCTS.some(p => p.id === id)) delete state.items[id];
+const parseKey = k => { const [id, opt] = k.split('|'); const p = PRODUCTS.find(x => x.id === id); const o = p && findOption(p, opt); return p && o ? { p, o } : null; };
+for (const k of Object.keys(state.items)) if (!parseKey(k)) delete state.items[k];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 const clampQty = (p, v) => Math.max(1, Math.min(p.maxQty, Math.floor(Number(v)) || 1));
 
@@ -1275,7 +1280,8 @@ $('productGrid').innerHTML = PRODUCTS.map(p => `
       <p class="product-desc">${bi(p.descJa, p.descEn)}</p>
       <div class="product-specs">${p.specsJa.map((s, i) => `<span>${bi(s, p.specsEn[i])}</span>`).join('')}</div>
       <div class="product-buy">
-        <div class="price-line"><span class="price-value">${yen(p.price)}</span><span class="price-unit">${bi('／' + p.unitJa + '（税別）', '/ ' + p.unitEn + ' (excl. tax)')}</span><span class="price-inc">${bi('税込 ' + yen(priceInc(p)), 'incl. tax ' + yen(priceInc(p)))}</span></div>
+        ${p.options.length > 1 ? `<div class="opt-row" role="radiogroup" aria-label="カップ">${p.options.map((o, i) => `<button type="button" class="opt${i ? '' : ' on'}" role="radio" aria-checked="${i ? 'false' : 'true'}" data-opt="${o.id}">${bi(o.ja, o.en)}</button>`).join('')}</div>` : ''}
+        <div class="price-line"><span class="price-value"></span><span class="price-unit">${bi('／' + p.unitJa + '（税別）', '/ ' + p.unitEn + ' (excl. tax)')}</span><span class="price-inc"></span></div>
         <div class="buy-row">
           <div class="qty">
             <button type="button" data-step="-1" aria-label="減らす">−</button>
@@ -1291,11 +1297,18 @@ $('productGrid').innerHTML = PRODUCTS.map(p => `
 
 document.querySelectorAll('#productGrid .product-card').forEach(card => {
   const p = PRODUCTS.find(x => x.id === card.dataset.id);
+  let o = p.options[0];
+  const showPrice = () => { card.querySelector('.price-value').textContent = yen(o.price); card.querySelector('.price-inc').innerHTML = bi('税込 ' + yen(inc(o.price)), 'incl. tax ' + yen(inc(o.price))); };
+  card.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+    o = p.options.find(x => x.id === b.dataset.opt);
+    card.querySelectorAll('.opt').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    showPrice(); refresh();
+  }));
   const input = card.querySelector('input');
   const sub = card.querySelector('.line-sub');
   const refresh = () => {
     const q = clampQty(p, input.value);
-    sub.innerHTML = q > 1 ? bi(`${q}${p.unitJa}　小計 ${yen(priceInc(p) * q)}（税込）`, `${q} ${p.unitEn}s — subtotal ${yen(priceInc(p) * q)} (incl. tax)`) : '';
+    sub.innerHTML = q > 1 ? bi(`${q}${p.unitJa}　小計 ${yen(inc(o.price) * q)}（税込）`, `${q} ${p.unitEn}s — subtotal ${yen(inc(o.price) * q)} (incl. tax)`) : '';
   };
   card.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
     input.value = clampQty(p, Number(input.value) + Number(b.dataset.step)); refresh();
@@ -1304,16 +1317,18 @@ document.querySelectorAll('#productGrid .product-card').forEach(card => {
   input.addEventListener('change', () => { input.value = clampQty(p, input.value); refresh(); });
   card.querySelector('.add-btn').addEventListener('click', () => {
     const add = clampQty(p, input.value);
-    const next = (state.items[p.id] || 0) + add;
+    const key = p.id + '|' + o.id;
+    const next = (state.items[key] || 0) + add;
     if (next > p.maxQty) {
       toast(lang() === 'en' ? `Online orders are limited to ${p.maxQty} per item. Please request a quote for larger volumes.` : `オンラインでのご注文は1商品${p.maxQty}${p.unitJa}までです。それ以上はお見積りをご依頼ください。`);
-      state.items[p.id] = p.maxQty;
+      state.items[key] = p.maxQty;
     } else {
-      state.items[p.id] = next;
-      toast(lang() === 'en' ? `Added ${add} × ${p.nameEn}` : `${p.nameJa}を${add}${p.unitJa}カートに追加しました`);
+      state.items[key] = next;
+      toast(lang() === 'en' ? `Added ${add} × ${lineName(p, o, 'en')}` : `${lineName(p, o, 'ja')}を${add}${p.unitJa}カートに追加しました`);
     }
     input.value = 1; refresh(); save(); render(true);
   });
+  showPrice();
 });
 
 /* ---- photo galleries ---- */
@@ -1347,7 +1362,7 @@ new MutationObserver(() => { buildPrefs(); render(); }).observe(document.documen
 
 /* ---- cart render ---- */
 function render(bump) {
-  const items = Object.entries(state.items).filter(([, q]) => q > 0).map(([id, qty]) => ({ id, qty }));
+  const items = Object.entries(state.items).filter(([, q]) => q > 0).map(([k, qty]) => { const [id, opt] = k.split('|'); return { key: k, id, opt, qty }; });
   const count = items.reduce((s, i) => s + i.qty, 0);
   const fab = $('cartFab');
   $('cartCount').textContent = count;
@@ -1356,11 +1371,11 @@ function render(bump) {
 
   $('cartEmpty').style.display = items.length ? 'none' : '';
   $('cartPrefWrap').style.display = items.length ? '' : 'none';
-  $('cartLines').innerHTML = items.map(({ id, qty }) => {
-    const p = PRODUCTS.find(x => x.id === id); if (!p) return '';
-    return `<li class="cart-line" data-id="${id}">
-      <div><div class="nm">${bi(p.nameJa, p.nameEn)}</div><div class="up">${bi('税込 ' + yen(priceInc(p)) + '／' + p.unitJa, yen(priceInc(p)) + ' / ' + p.unitEn + ' incl. tax')}</div></div>
-      <div class="amt">${yen(priceInc(p) * qty)}</div>
+  $('cartLines').innerHTML = items.map(({ key, qty }) => {
+    const r = parseKey(key); if (!r) return ''; const { p, o } = r;
+    return `<li class="cart-line" data-key="${key}">
+      <div><div class="nm">${bi(lineName(p, o, 'ja'), lineName(p, o, 'en'))}</div><div class="up">${bi('税込 ' + yen(inc(o.price)) + '／' + p.unitJa, yen(inc(o.price)) + ' / ' + p.unitEn + ' incl. tax')}</div></div>
+      <div class="amt">${yen(inc(o.price) * qty)}</div>
       <div class="ctl"><div class="qty"><button type="button" data-step="-1" aria-label="減らす">−</button><input type="number" min="1" max="${p.maxQty}" value="${qty}" aria-label="数量"><button type="button" data-step="1" aria-label="増やす">＋</button></div>
       <button type="button" class="rm">${bi('削除', 'Remove')}</button></div></li>`;
   }).join('');
@@ -1386,17 +1401,17 @@ function render(bump) {
 
 $('cartLines').addEventListener('click', e => {
   const li = e.target.closest('.cart-line'); if (!li) return;
-  const p = PRODUCTS.find(x => x.id === li.dataset.id);
-  if (e.target.closest('.rm')) { delete state.items[p.id]; }
+  const k = li.dataset.key, { p } = parseKey(k);
+  if (e.target.closest('.rm')) { delete state.items[k]; }
   else { const b = e.target.closest('[data-step]'); if (!b) return;
-    const n = (state.items[p.id] || 0) + Number(b.dataset.step);
-    if (n < 1) delete state.items[p.id]; else state.items[p.id] = Math.min(p.maxQty, n); }
+    const n = (state.items[k] || 0) + Number(b.dataset.step);
+    if (n < 1) delete state.items[k]; else state.items[k] = Math.min(p.maxQty, n); }
   save(); render();
 });
 $('cartLines').addEventListener('change', e => {
   const li = e.target.closest('.cart-line'); if (!li || e.target.tagName !== 'INPUT') return;
-  const p = PRODUCTS.find(x => x.id === li.dataset.id);
-  state.items[p.id] = clampQty(p, e.target.value); save(); render();
+  const k = li.dataset.key, { p } = parseKey(k);
+  state.items[k] = clampQty(p, e.target.value); save(); render();
 });
 
 /* ---- drawer ---- */
@@ -1411,7 +1426,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart();
 /* ---- checkout ---- */
 $('cartCheckout').addEventListener('click', async () => {
   const btn = $('cartCheckout'), msg = $('cartMsg');
-  const items = Object.entries(state.items).map(([id, qty]) => ({ id, qty }));
+  const items = Object.entries(state.items).map(([k, qty]) => { const [id, opt] = k.split('|'); return { id, opt, qty }; });
   btn.disabled = true; btn.classList.add('is-loading'); msg.innerHTML = '';
   try {
     const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items, pref: state.pref }) });

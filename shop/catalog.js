@@ -8,16 +8,22 @@
 
 export const CURRENCY = 'JPY';
 export const TAX_RATE = 0.10;
-export const priceInc = p => Math.floor(p.price * (1 + TAX_RATE));
+export const inc = price => Math.floor(price * (1 + TAX_RATE));
+export const findOption = (p, optId) => p.options.find(o => o.id === optId) || (p.options.length === 1 ? p.options[0] : null);
+export const lineName = (p, o, lang = 'ja') => {
+  const base = lang === 'en' ? p.nameEn : p.nameJa;
+  if (!o || !o.ja) return base;
+  return lang === 'en' ? `${base} (${o.en})` : base.replace(/）$/, `・${o.ja}）`);
+};
 
-// price = 税別単価（見積シミュレーター fix3-rd-quoation-website の参考価格：完成品・木質面材12mm・Fix3RD通常バージン／三つ葉は通常蓋）。
-// 販売時は税込（priceInc）で請求。送料は【仮】。
+// options[].price = 税別単価（GPC卸価格表 2026年12月版の「希望小売価格（GPC直販価格）」）。販売時は税込で請求。送料は【仮】。
 export const PRODUCTS = [
   {
     id: '3rd-1100-single',
     nameJa: '3RDパレット（1100×1100　シングルタイプ）', nameEn: '3RD Pallet — 1100×1100, Single Deck',
     cat: '3RD · 1100×1100 · SINGLE', badge: 'SINGLE', badgeClass: 'badge-new',
-    price: 2425, unitJa: '枚', unitEn: 'pc',
+    options: [{ id: 'sc', ja: 'シングルカップ', en: 'Single cup', price: 2800 }, { id: 'dc', ja: 'ダブルカップ', en: 'Double cup', price: 3800 }],
+    unitJa: '枚', unitEn: 'pc',
     shipUnits: 1, maxQty: 500, step: 1,
     descJa: '面材1枚に脚（カップ）5個を取り付けた、軽く扱いやすいタイプ。取り外し可能なカップ・サドルの特許構造で、燻蒸不要・100%リサイクル対応。',
     descEn: 'One deck board on 5 removable cup legs — light and easy to handle. Patented removable cup & saddle design, no fumigation, 100% recyclable.',
@@ -28,7 +34,8 @@ export const PRODUCTS = [
     id: '3rd-1100-sand',
     nameJa: '3RDパレット（1100×1100　サンドタイプ）', nameEn: '3RD Pallet — 1100×1100, Sandwich Type',
     cat: '3RD · 1100×1100 · SANDWICH', badge: 'SANDWICH', badgeClass: 'badge-used',
-    price: 4225, unitJa: '枚', unitEn: 'pc',
+    options: [{ id: 'std', ja: '', en: '', price: 5200 }],
+    unitJa: '枚', unitEn: 'pc',
     shipUnits: 1, maxQty: 500, step: 1,
     descJa: '上下2枚の面材で脚（カップ）5個を挟んだサンドタイプ。取り外し可能なカップ・サドルの特許構造で、燻蒸不要・100%リサイクル対応。',
     descEn: '5 cup legs sandwiched between top and bottom deck boards. Patented removable cup & saddle design, no fumigation, 100% recyclable.',
@@ -39,29 +46,32 @@ export const PRODUCTS = [
     id: '3rd-euro-single',
     nameJa: '3RDパレット（ユーロサイズ　シングルタイプ）', nameEn: '3RD Pallet — Euro size, Single Deck',
     cat: '3RD · EURO · SINGLE', badge: 'SINGLE', badgeClass: 'badge-new',
-    price: 2510, unitJa: '枚', unitEn: 'pc',
+    options: [{ id: 'sc', ja: 'シングルカップ', en: 'Single cup', price: 2700 }, { id: 'dc', ja: 'ダブルカップ', en: 'Double cup', price: 3600 }],
+    unitJa: '枚', unitEn: 'pc',
     shipUnits: 1, maxQty: 500, step: 1,
     descJa: '面材1枚に脚（カップ）6個を取り付けた、軽く扱いやすいタイプ。取り外し可能なカップ・サドルの特許構造で、燻蒸不要・100%リサイクル対応。',
     descEn: 'One deck board on 6 removable cup legs — light and easy to handle. Patented removable cup & saddle design, no fumigation, 100% recyclable.',
-    specsJa: ['800×1200', '面材1枚', '脚6個', '燻蒸不要'], specsEn: ['800×1200', '1 deck board', '6 legs', 'No fumigation'],
+    specsJa: ['1200×800', '面材1枚', '脚6個', '燻蒸不要'], specsEn: ['1200×800', '1 deck board', '6 legs', 'No fumigation'],
     images: ['3rd-euro-single-1', '3rd-euro-single-2', '3rd-euro-single-3']
   },
   {
     id: '3rd-euro-sand',
     nameJa: '3RDパレット（ユーロサイズ　サンドタイプ）', nameEn: '3RD Pallet — Euro size, Sandwich Type',
     cat: '3RD · EURO · SANDWICH', badge: 'SANDWICH', badgeClass: 'badge-used',
-    price: 4270, unitJa: '枚', unitEn: 'pc',
+    options: [{ id: 'std', ja: '', en: '', price: 5000 }],
+    unitJa: '枚', unitEn: 'pc',
     shipUnits: 1, maxQty: 500, step: 1,
     descJa: '上下2枚の面材で脚（カップ）6個を挟んだサンドタイプ。取り外し可能なカップ・サドルの特許構造で、燻蒸不要・100%リサイクル対応。',
     descEn: '6 cup legs sandwiched between top and bottom deck boards. Patented removable cup & saddle design, no fumigation, 100% recyclable.',
-    specsJa: ['800×1200', '面材2枚（上下）', '脚6個', '燻蒸不要'], specsEn: ['800×1200', '2 deck boards', '6 legs', 'No fumigation'],
+    specsJa: ['1200×800', '面材2枚（上下）', '脚6個', '燻蒸不要'], specsEn: ['1200×800', '2 deck boards', '6 legs', 'No fumigation'],
     images: ['3rd-euro-sand-1', '3rd-euro-sand-2', '3rd-euro-sand-3']
   },
   {
     id: 'mitsuba-single',
     nameJa: '三つ葉パレット（シングルタイプ）', nameEn: 'Mitsuba Pallet — Single Deck',
     cat: 'MITSUBA · SINGLE', badge: 'SINGLE', badgeClass: 'badge-new',
-    price: 16000, unitJa: '枚', unitEn: 'pc',
+    options: [{ id: 'sc', ja: 'シングルカップ', en: 'Single cup', price: 15000 }, { id: 'dc', ja: 'ダブルカップ', en: 'Double cup', price: 16000 }],
+    unitJa: 'セット', unitEn: 'set',
     shipUnits: 3, maxQty: 100, step: 1,
     descJa: '面材1枚の三つ葉型特許パレット。ドラム缶・タイヤ専用設計で、20ftコンテナの積載数を16缶から72缶へ、積み込み時間も80%削減。',
     descEn: 'Single-deck patented trefoil pallet for drums and tires — from 16 to 72 drums per 20ft container, with 80% less loading time.',
@@ -72,7 +82,8 @@ export const PRODUCTS = [
     id: 'mitsuba-sand',
     nameJa: '三つ葉パレット（サンドタイプ）', nameEn: 'Mitsuba Pallet — Sandwich Type',
     cat: 'MITSUBA · SANDWICH', badge: 'SANDWICH', badgeClass: 'badge-used',
-    price: 20500, unitJa: '枚', unitEn: 'pc',
+    options: [{ id: 'std', ja: '', en: '', price: 20000 }],
+    unitJa: 'セット', unitEn: 'set',
     shipUnits: 3, maxQty: 100, step: 1,
     descJa: '上下2枚の面材の三つ葉型特許パレット。ドラム缶・タイヤ専用設計で、20ftコンテナの積載数を16缶から72缶へ、積み込み時間も80%削減。',
     descEn: 'Sandwich-type patented trefoil pallet for drums and tires — from 16 to 72 drums per 20ft container, with 80% less loading time.',
@@ -112,11 +123,14 @@ export function quote(items, prefJa) {
   const lines = [];
   for (const it of Array.isArray(items) ? items : []) {
     const p = PRODUCTS.find(x => x.id === it.id);
-    const qty = Math.floor(Number(it.qty));
     if (!p) return { error: 'unknown_product' };
+    const o = findOption(p, it.opt);
+    if (!o) return { error: 'unknown_option' };
+    const qty = Math.floor(Number(it.qty));
     if (!Number.isFinite(qty) || qty < 1) continue;
     if (qty > p.maxQty) return { error: 'over_max', product: p.id, maxQty: p.maxQty };
-    lines.push({ product: p, qty, unit: priceInc(p), amount: priceInc(p) * qty });
+    const unit = inc(o.price);
+    lines.push({ product: p, option: o, qty, unit, amount: unit * qty, nameJa: lineName(p, o, 'ja'), nameEn: lineName(p, o, 'en') });
   }
   if (!lines.length) return { error: 'empty' };
   const subtotal = lines.reduce((s, l) => s + l.amount, 0);
