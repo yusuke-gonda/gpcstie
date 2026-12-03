@@ -40,8 +40,8 @@ export async function onRequestPost({ request, env }) {
       line_items: q.lines.map(l => ({
         name: l.product.nameJa,
         quantity: String(l.qty),
-        base_price_money: money(l.product.price),
-        note: `単価 ¥${l.product.price.toLocaleString('ja-JP')} / ${l.product.unitJa}`
+        base_price_money: money(l.unit),
+        note: `税込単価 ¥${l.unit.toLocaleString('ja-JP')} / ${l.product.unitJa}（税別 ¥${l.product.price.toLocaleString('ja-JP')}）`
       }))
     },
     checkout_options: {

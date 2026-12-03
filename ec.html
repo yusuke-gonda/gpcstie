@@ -1056,7 +1056,7 @@ body{ font-size:14px; }
     </article>
 
     <ul class="shop-notes">
-      <li><span class="i18n-ja">表示価格はすべて税込です。送料は配送先の都道府県と数量により自動計算されます。</span><span class="i18n-en">All prices include tax. Shipping is calculated automatically from the destination prefecture and quantity.</span></li>
+      <li><span class="i18n-ja">商品価格は税別で表示しています（カート・お支払いは消費税10%込みの金額です）。送料は配送先の都道府県と数量により自動計算されます。</span><span class="i18n-en">Product prices are shown excluding tax; the cart and payment include 10% consumption tax. Shipping is calculated automatically from the destination prefecture and quantity.</span></li>
       <li><span class="i18n-ja">お支払い方法：クレジットカード（Visa / Mastercard / JCB / American Express ほか）、Apple Pay、Google Pay</span><span class="i18n-en">Payment: credit cards (Visa / Mastercard / JCB / American Express, etc.), Apple Pay, Google Pay</span></li>
       <li><a href="/tokushoho.html"><span class="i18n-ja">特定商取引法に基づく表記</span><span class="i18n-en">Legal notice (Specified Commercial Transactions Act)</span></a></li>
     </ul>
@@ -1153,6 +1153,7 @@ body{ font-size:14px; }
 .price-line{ display:flex; align-items:baseline; gap:8px; margin-bottom: 16px; }
 .price-value{ font-family: var(--serif-display); font-size: 34px; font-weight: 500; color: var(--teal); line-height:1; }
 .price-unit{ font-size: 12.5px; color: var(--ink-soft); }
+.price-inc{ margin-left:auto; font-size: 12.5px; color: var(--ink-soft); letter-spacing:.04em; }
 .buy-row{ display:flex; gap: 10px; align-items: stretch; }
 .qty{ display:flex; align-items:stretch; border:1px solid var(--line); background:#fff; }
 .qty button{ width: 38px; border:0; background:transparent; font-size: 18px; color: var(--navy); cursor:pointer; transition: background .3s; }
@@ -1244,7 +1245,7 @@ html[lang="en"] .cart-close{ }
 </style>
 
 <script type="module">
-import { PRODUCTS, PREFECTURES, SHIPPING_REGIONS, quote } from '/shop/catalog.js';
+import { PRODUCTS, PREFECTURES, SHIPPING_REGIONS, quote, priceInc } from '/shop/catalog.js';
 
 const KEY = 'gpc-cart-v1';
 const $ = id => document.getElementById(id);
@@ -1274,7 +1275,7 @@ $('productGrid').innerHTML = PRODUCTS.map(p => `
       <p class="product-desc">${bi(p.descJa, p.descEn)}</p>
       <div class="product-specs">${p.specsJa.map((s, i) => `<span>${bi(s, p.specsEn[i])}</span>`).join('')}</div>
       <div class="product-buy">
-        <div class="price-line"><span class="price-value">${yen(p.price)}</span><span class="price-unit">${bi('／' + p.unitJa + '（税込）', '/ ' + p.unitEn + ' (incl. tax)')}</span></div>
+        <div class="price-line"><span class="price-value">${yen(p.price)}</span><span class="price-unit">${bi('／' + p.unitJa + '（税別）', '/ ' + p.unitEn + ' (excl. tax)')}</span><span class="price-inc">${bi('税込 ' + yen(priceInc(p)), 'incl. tax ' + yen(priceInc(p)))}</span></div>
         <div class="buy-row">
           <div class="qty">
             <button type="button" data-step="-1" aria-label="減らす">−</button>
@@ -1294,7 +1295,7 @@ document.querySelectorAll('#productGrid .product-card').forEach(card => {
   const sub = card.querySelector('.line-sub');
   const refresh = () => {
     const q = clampQty(p, input.value);
-    sub.innerHTML = q > 1 ? bi(`${q}${p.unitJa}　小計 ${yen(p.price * q)}`, `${q} ${p.unitEn}s — subtotal ${yen(p.price * q)}`) : '';
+    sub.innerHTML = q > 1 ? bi(`${q}${p.unitJa}　小計 ${yen(priceInc(p) * q)}（税込）`, `${q} ${p.unitEn}s — subtotal ${yen(priceInc(p) * q)} (incl. tax)`) : '';
   };
   card.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
     input.value = clampQty(p, Number(input.value) + Number(b.dataset.step)); refresh();
@@ -1358,8 +1359,8 @@ function render(bump) {
   $('cartLines').innerHTML = items.map(({ id, qty }) => {
     const p = PRODUCTS.find(x => x.id === id); if (!p) return '';
     return `<li class="cart-line" data-id="${id}">
-      <div><div class="nm">${bi(p.nameJa, p.nameEn)}</div><div class="up">${bi(yen(p.price) + '／' + p.unitJa, yen(p.price) + ' / ' + p.unitEn)}</div></div>
-      <div class="amt">${yen(p.price * qty)}</div>
+      <div><div class="nm">${bi(p.nameJa, p.nameEn)}</div><div class="up">${bi('税込 ' + yen(priceInc(p)) + '／' + p.unitJa, yen(priceInc(p)) + ' / ' + p.unitEn + ' incl. tax')}</div></div>
+      <div class="amt">${yen(priceInc(p) * qty)}</div>
       <div class="ctl"><div class="qty"><button type="button" data-step="-1" aria-label="減らす">−</button><input type="number" min="1" max="${p.maxQty}" value="${qty}" aria-label="数量"><button type="button" data-step="1" aria-label="増やす">＋</button></div>
       <button type="button" class="rm">${bi('削除', 'Remove')}</button></div></li>`;
   }).join('');
