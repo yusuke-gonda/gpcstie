@@ -1056,7 +1056,8 @@ body{ font-size:14px; }
     </article>
 
     <ul class="shop-notes">
-      <li><span class="i18n-ja">商品価格は税別で表示しています（カート・お支払いは消費税10%込みの金額です）。送料は配送先の都道府県と数量により自動計算されます。</span><span class="i18n-en">Product prices are shown excluding tax; the cart and payment include 10% consumption tax. Shipping is calculated automatically from the destination prefecture and quantity.</span></li>
+      <li><span class="i18n-ja">商品価格は税別で表示しています（カート・お支払いは消費税10%込みの金額です）。</span><span class="i18n-en">Product prices are shown excluding tax; the cart and payment include 10% consumption tax.</span></li>
+      <li><span class="i18n-ja">配送は西濃運輸（一般便）でお届けします。送料は配送先の都道府県と、ご注文の数量・重量から自動計算されます。</span><span class="i18n-en">Orders ship via Seino Transportation. Shipping is calculated automatically from the destination prefecture and the quantity and weight of your order.</span></li>
       <li><span class="i18n-ja">お支払い方法：クレジットカード（Visa / Mastercard / JCB / American Express ほか）、Apple Pay、Google Pay</span><span class="i18n-en">Payment: credit cards (Visa / Mastercard / JCB / American Express, etc.), Apple Pay, Google Pay</span></li>
       <li><a href="/tokushoho.html"><span class="i18n-ja">特定商取引法に基づく表記</span><span class="i18n-en">Legal notice (Specified Commercial Transactions Act)</span></a></li>
     </ul>
@@ -1090,6 +1091,7 @@ body{ font-size:14px; }
     <dl class="cart-sum">
       <div><dt><span class="i18n-ja">小計</span><span class="i18n-en">Subtotal</span></dt><dd id="sumSub">—</dd></div>
       <div><dt><span class="i18n-ja">送料</span><span class="i18n-en">Shipping</span></dt><dd id="sumShip">—</dd></div>
+      <p class="ship-note" id="sumShipNote"></p>
       <div class="total"><dt><span class="i18n-ja">合計（税込）</span><span class="i18n-en">Total (incl. tax)</span></dt><dd id="sumTotal">—</dd></div>
     </dl>
     <p class="cart-msg" id="cartMsg" role="status"></p>
@@ -1217,6 +1219,7 @@ body{ font-size:14px; }
 .cart-sum div{ display:flex; justify-content:space-between; align-items:baseline; padding: 4px 0; font-size: 13.5px; color: var(--ink-soft); }
 .cart-sum dd.txt{ font-family: var(--serif-jp); font-size: 13px; color: var(--ink-soft); }
 .cart-sum dd{ margin:0; font-family: var(--serif-display); font-size: 18px; color: var(--ink); }
+.ship-note{ margin: -2px 0 4px; font-size: 11px; color: var(--ink-soft); text-align:right; letter-spacing:.02em; }
 .cart-sum .total{ margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--navy); font-weight: 500; }
 .cart-sum .total dd{ font-size: 28px; color: var(--teal); }
 .cart-msg{ font-size: 12.5px; color: var(--red); min-height: 1.2em; margin: 0 0 12px; line-height: 1.6; }
@@ -1381,6 +1384,7 @@ function render(bump) {
   }).join('');
 
   const msg = $('cartMsg'), btn = $('cartCheckout');
+  $('sumShipNote').innerHTML = '';
   msg.innerHTML = '';
   if (!items.length) { ['sumSub', 'sumShip', 'sumTotal'].forEach(k => $(k).textContent = '—'); btn.disabled = true; return; }
   ['sumShip','sumTotal'].forEach(k => $(k).classList.remove('txt'));
@@ -1395,6 +1399,7 @@ function render(bump) {
     btn.disabled = true;
   } else {
     $('sumShip').textContent = yen(q.shipping); $('sumTotal').textContent = yen(q.total);
+    $('sumShipNote').innerHTML = bi(`西濃運輸 一般便 ／ ${q.fare.zoneJa} ／ 運賃重量 ${q.fare.weightKg}kg（税込）`, `Seino Transportation / zone ${q.fare.zone} / chargeable weight ${q.fare.weightKg} kg (incl. tax)`);
     btn.disabled = false;
   }
 }

@@ -48,7 +48,7 @@ export async function onRequestPost({ request, env }) {
       redirect_url: `${origin}/shop/thanks.html`,
       ask_for_shipping_address: true,
       allow_tipping: false,
-      shipping_fee: { name: `送料（${q.region.ja}・${q.pref.ja}）`, charge: money(q.shipping) },
+      shipping_fee: { name: `送料：西濃運輸（${q.pref.ja}・${q.fare.zoneJa.split('（')[0]}・運賃重量${q.fare.weightKg}kg）`, charge: money(q.shipping) },
       ...(env.SUPPORT_EMAIL ? { merchant_support_email: env.SUPPORT_EMAIL } : {})
     },
     pre_populated_data: {
