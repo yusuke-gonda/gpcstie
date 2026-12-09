@@ -1058,7 +1058,7 @@ body{ font-size:14px; }
     <ul class="shop-notes">
       <li><span class="i18n-ja">商品価格は税別で表示しています（カート・お支払いは消費税10%込みの金額です）。</span><span class="i18n-en">Product prices are shown excluding tax; the cart and payment include 10% consumption tax.</span></li>
       <li><span class="i18n-ja">配送は西濃運輸（一般便）でお届けします。送料は配送先の都道府県と、ご注文の数量・重量から自動計算されます。</span><span class="i18n-en">Orders ship via Seino Transportation. Shipping is calculated automatically from the destination prefecture and the quantity and weight of your order.</span></li>
-      <li><span class="i18n-ja">お支払い方法：クレジットカード（Visa / Mastercard / JCB / American Express ほか）、Apple Pay、Google Pay</span><span class="i18n-en">Payment: credit cards (Visa / Mastercard / JCB / American Express, etc.), Apple Pay, Google Pay</span></li>
+      <li><span class="i18n-ja">お支払い方法：クレジットカード（Visa / Mastercard / JCB / American Express ほか）、Apple Pay、Google Pay。合計50万円（税込）を超えるご注文は請求書払い（銀行振込）もお選びいただけます。</span><span class="i18n-en">Payment: credit cards (Visa / Mastercard / JCB / American Express, etc.), Apple Pay, Google Pay. Orders over ¥500,000 (incl. tax) may also be paid by invoice (bank transfer).</span></li>
       <li><a href="/tokushoho.html"><span class="i18n-ja">特定商取引法に基づく表記</span><span class="i18n-en">Legal notice (Specified Commercial Transactions Act)</span></a></li>
     </ul>
   </div>
@@ -1098,6 +1098,20 @@ body{ font-size:14px; }
     <button type="button" class="cart-checkout" id="cartCheckout" disabled>
       <span class="i18n-ja">お支払いへ進む</span><span class="i18n-en">Proceed to payment</span>
     </button>
+    <div class="inv" id="invWrap" hidden>
+      <button type="button" class="inv-toggle" id="invToggle"><span class="i18n-ja">請求書払いで申し込む</span><span class="i18n-en">Apply for invoice payment</span></button>
+      <p class="inv-lead"><span class="i18n-ja">合計50万円（税込）を超えるご注文は、請求書払い（銀行振込）もご利用いただけます。</span><span class="i18n-en">Orders over ¥500,000 (incl. tax) may also be paid by invoice (bank transfer).</span></p>
+      <form class="inv-form" id="invForm" hidden>
+        <label><span class="i18n-ja">会社名</span><span class="i18n-en">Company</span><input name="company" required autocomplete="organization"></label>
+        <label><span class="i18n-ja">ご担当者名</span><span class="i18n-en">Contact name</span><input name="name" required autocomplete="name"></label>
+        <label><span class="i18n-ja">メールアドレス</span><span class="i18n-en">Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span class="i18n-ja">電話番号</span><span class="i18n-en">Phone</span><input name="tel" type="tel" required autocomplete="tel"></label>
+        <label><span class="i18n-ja">お届け先住所</span><span class="i18n-en">Delivery address</span><input name="addr" required autocomplete="street-address"></label>
+        <label><span class="i18n-ja">ご要望・備考（任意）</span><span class="i18n-en">Notes (optional)</span><textarea name="note" rows="2"></textarea></label>
+        <button type="submit" class="inv-submit"><span class="i18n-ja">申込メールを作成する</span><span class="i18n-en">Create application email</span></button>
+        <p class="inv-help"><span class="i18n-ja">メールソフトが開き、ご注文内容を記載した申込メール（宛先：info@gl-pallet-cycle.com）が作成されます。そのまま送信してください。担当者より請求書をお送りします。</span><span class="i18n-en">Your email app will open with an application addressed to info@gl-pallet-cycle.com containing your order. Please send it, and we will issue an invoice.</span></p>
+      </form>
+    </div>
     <p class="cart-secure">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       <span class="i18n-ja">お支払いはSquareの決済画面で行います。カード情報は当社サーバーを通りません。</span><span class="i18n-en">Payment is completed on Square&rsquo;s checkout page. Card details never pass through our servers.</span>
@@ -1214,7 +1228,7 @@ body{ font-size:14px; }
 .cart-pref label{ display:block; font-size: 12.5px; color: var(--ink-soft); letter-spacing:.08em; margin-bottom: 8px; }
 .cart-pref select{ width:100%; padding: 12px 14px; border:1px solid var(--line); background:#fff; font-family: var(--serif-jp); font-size: 14px; color: var(--ink); }
 .cart-pref select:focus{ outline: 1px solid var(--teal); }
-.cart-foot{ padding: 22px 32px 28px; border-top: 1px solid var(--line); background: #fff; }
+.cart-foot{ max-height: 72vh; overflow-y:auto; padding: 22px 32px 28px; border-top: 1px solid var(--line); background: #fff; }
 .cart-sum{ margin:0 0 14px; }
 .cart-sum div{ display:flex; justify-content:space-between; align-items:baseline; padding: 4px 0; font-size: 13.5px; color: var(--ink-soft); }
 .cart-sum dd.txt{ font-family: var(--serif-jp); font-size: 13px; color: var(--ink-soft); }
@@ -1228,6 +1242,18 @@ body{ font-size:14px; }
 .cart-checkout:hover:not(:disabled){ background: var(--teal-dark); }
 .cart-checkout:disabled{ opacity: .38; cursor: not-allowed; }
 .cart-checkout.is-loading{ opacity:.7; cursor: progress; }
+.inv{ margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.inv-toggle{ width:100%; padding: 13px; border:1px solid var(--navy); background:#fff; color: var(--navy); font-family: var(--serif-jp); font-size: 14px; letter-spacing:.12em; cursor:pointer; transition: all .3s; }
+.inv-toggle:hover{ background: var(--navy); color:#fff; }
+.inv-lead{ font-size: 11.5px; color: var(--ink-soft); margin: 8px 0 0; line-height:1.6; }
+.inv-form{ display:grid; gap: 10px; margin-top: 12px; }
+.inv-form[hidden]{ display:none; }
+.inv-form label{ display:grid; gap:4px; font-size: 11.5px; color: var(--ink-soft); letter-spacing:.04em; }
+.inv-form input, .inv-form textarea{ padding: 9px 11px; border:1px solid var(--line); background:#fff; font-family: inherit; font-size: 13.5px; color: var(--ink); }
+.inv-form input:focus, .inv-form textarea:focus{ outline: 1px solid var(--teal); }
+.inv-submit{ padding: 13px; border:0; background: var(--navy); color:#fff; font-family: var(--serif-jp); font-size: 14px; letter-spacing:.12em; cursor:pointer; }
+.inv-submit:hover{ background: var(--teal); }
+.inv-help{ font-size: 11px; color: var(--ink-soft); line-height:1.6; margin:0; }
 .cart-secure{ display:flex; gap: 8px; align-items:flex-start; margin: 14px 0 0; font-size: 11.5px; color: var(--ink-soft); line-height: 1.6; }
 .cart-secure svg{ width: 15px; height: 15px; flex: 0 0 15px; margin-top: 2px; color: var(--teal); }
 body.cart-open{ overflow:hidden; }
@@ -1255,6 +1281,7 @@ html[lang="en"] .cart-close{ }
 import { PRODUCTS, PREFECTURES, SHIPPING_REGIONS, quote, inc, findOption, lineName } from '/shop/catalog.js';
 
 const KEY = 'gpc-cart-v1';
+const INVOICE_MIN = 500000; // 請求書払いは税込合計50万円超のみ
 const $ = id => document.getElementById(id);
 const yen = n => '¥' + Number(n).toLocaleString('ja-JP');
 const lang = () => document.documentElement.lang === 'en' ? 'en' : 'ja';
@@ -1385,6 +1412,7 @@ function render(bump) {
 
   const msg = $('cartMsg'), btn = $('cartCheckout');
   $('sumShipNote').innerHTML = '';
+  $('invWrap').hidden = true;
   msg.innerHTML = '';
   if (!items.length) { ['sumSub', 'sumShip', 'sumTotal'].forEach(k => $(k).textContent = '—'); btn.disabled = true; return; }
   ['sumShip','sumTotal'].forEach(k => $(k).classList.remove('txt'));
@@ -1399,6 +1427,7 @@ function render(bump) {
     btn.disabled = true;
   } else {
     $('sumShip').textContent = yen(q.shipping); $('sumTotal').textContent = yen(q.total);
+    $('invWrap').hidden = !(q.total > INVOICE_MIN);
     $('sumShipNote').innerHTML = bi(`西濃運輸 一般便 ／ ${q.fare.zoneJa} ／ 運賃重量 ${q.fare.weightKg}kg（税込）`, `Seino Transportation / zone ${q.fare.zone} / chargeable weight ${q.fare.weightKg} kg (incl. tax)`);
     btn.disabled = false;
   }
@@ -1443,6 +1472,27 @@ $('cartCheckout').addEventListener('click', async () => {
     msg.innerHTML = bi('決済画面を開けませんでした。時間をおいて再度お試しいただくか、<a href="/contact.html">お問い合わせ</a>ください。', 'We could not open the payment page. Please try again later or <a href="/contact.html">contact us</a>.');
     btn.disabled = false;
   } finally { btn.classList.remove('is-loading'); }
+});
+
+/* ---- invoice application (orders over ¥500,000) ---- */
+$('invToggle').addEventListener('click', () => { const f = $('invForm'); f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); });
+$('invForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const items = Object.entries(state.items).map(([k, qty]) => { const [id, opt] = k.split('|'); return { id, opt, qty }; });
+  const q = quote(items, state.pref);
+  if (q.error || q.total == null || q.total <= INVOICE_MIN) return;
+  const d = Object.fromEntries(new FormData(e.target));
+  const lines = q.lines.map(l => `・${l.nameJa} × ${l.qty}${l.product.unitJa}　税込 ${yen(l.amount)}`).join('\n');
+  const body = [
+    '株式会社グローバルパレットサイクル 御中', '', 'オンラインショップの注文について、請求書払いで申し込みます。', '',
+    '■ ご注文内容', lines, '',
+    `小計（税込）：${yen(q.subtotal)}`, `送料（税込・西濃運輸／${q.pref.ja}）：${yen(q.shipping)}`, `合計（税込）：${yen(q.total)}`, '',
+    '■ お申込者', `会社名：${d.company}`, `ご担当者：${d.name}`, `メール：${d.email}`, `電話：${d.tel}`, `お届け先：${q.pref.ja} ${d.addr}`,
+    d.note ? `備考：${d.note}` : '', '', '※請求書の発行をお願いいたします。'
+  ].join('\n');
+  const subject = `【請求書払い申込】オンラインショップ ${d.company} 様（合計 ${yen(q.total)}）`;
+  location.href = `mailto:info@gl-pallet-cycle.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  toast(lang() === 'en' ? 'Your email app is opening. Please send the email.' : 'メールソフトを開いています。作成されたメールを送信してください。');
 });
 
 /* ---- toast ---- */

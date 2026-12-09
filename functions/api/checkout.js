@@ -28,6 +28,8 @@ export async function onRequestPost({ request, env }) {
   const origin = new URL(request.url).origin;
 
   if (!env.SQUARE_ACCESS_TOKEN || !env.SQUARE_LOCATION_ID) {
+    // 本番で未設定のときはデモに流さずエラーにする（誤って「注文完了」を出さないため）
+    if (env.SQUARE_ENV === 'production') return json({ error: 'not_configured' }, 503);
     return json({ mode: 'demo', url: `${origin}/shop/thanks.html?demo=1`, total: q.total });
   }
 
