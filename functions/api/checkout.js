@@ -10,7 +10,7 @@
  *   SUPPORT_EMAIL        … 決済画面に表示する問い合わせ先（任意）
  * SQUARE_ACCESS_TOKEN が未設定の間は「デモモード」で動作し、実際の決済は行いません。
  */
-import { quote, CURRENCY } from '../../shop/catalog.js';
+import { quote, CURRENCY, CHECKOUT_ENABLED } from '../../shop/catalog.js';
 
 const SQUARE_VERSION = '2024-12-18';
 const json = (data, status = 200) =>
@@ -20,6 +20,7 @@ export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
 
+  if (!CHECKOUT_ENABLED) return json({ error: 'checkout_closed' }, 503);
   const q = quote(body.items, body.pref);
   if (q.error) return json({ error: q.error, detail: q }, 400);
   if (!q.pref) return json({ error: 'no_prefecture' }, 400);

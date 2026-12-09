@@ -6,6 +6,8 @@
  * ※ 2026-11 時点の値は【仮】です。正式な価格・送料表をいただき次第差し替えます。
  */
 
+// Squareの決済受付が承認されるまで false（カード決済ボタンを「準備中」表示にする）
+export const CHECKOUT_ENABLED = false;
 export const CURRENCY = 'JPY';
 export const TAX_RATE = 0.10;
 export const inc = price => Math.floor(price * (1 + TAX_RATE));

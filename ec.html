@@ -1278,7 +1278,7 @@ html[lang="en"] .cart-close{ }
 </style>
 
 <script type="module">
-import { PRODUCTS, PREFECTURES, SHIPPING_REGIONS, quote, inc, findOption, lineName } from '/shop/catalog.js';
+import { PRODUCTS, PREFECTURES, SHIPPING_REGIONS, quote, inc, findOption, lineName, CHECKOUT_ENABLED } from '/shop/catalog.js';
 
 const KEY = 'gpc-cart-v1';
 const INVOICE_MIN = 500000; // 請求書払いは税込合計50万円超のみ
@@ -1428,6 +1428,10 @@ function render(bump) {
   } else {
     $('sumShip').textContent = yen(q.shipping); $('sumTotal').textContent = yen(q.total);
     $('invWrap').hidden = !(q.total > INVOICE_MIN);
+    if (!CHECKOUT_ENABLED) {
+      btn.disabled = true;
+      msg.innerHTML = bi('ただいまオンライン決済の開始準備中です。ご注文・お見積りは<a href="/contact.html">お問い合わせ</a>ください。', 'Online payment is being prepared. Please <a href="/contact.html">contact us</a> to order.');
+    }
     $('sumShipNote').innerHTML = bi(`西濃運輸 一般便 ／ ${q.fare.zoneJa} ／ 運賃重量 ${q.fare.weightKg}kg（税込）`, `Seino Transportation / zone ${q.fare.zone} / chargeable weight ${q.fare.weightKg} kg (incl. tax)`);
     btn.disabled = false;
   }
