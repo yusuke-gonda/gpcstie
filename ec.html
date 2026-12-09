@@ -1433,7 +1433,7 @@ function render(bump) {
       msg.innerHTML = bi('ただいまオンライン決済の開始準備中です。ご注文・お見積りは<a href="/contact.html">お問い合わせ</a>ください。', 'Online payment is being prepared. Please <a href="/contact.html">contact us</a> to order.');
     }
     $('sumShipNote').innerHTML = bi(`西濃運輸 一般便 ／ ${q.fare.zoneJa} ／ 運賃重量 ${q.fare.weightKg}kg（税込）`, `Seino Transportation / zone ${q.fare.zone} / chargeable weight ${q.fare.weightKg} kg (incl. tax)`);
-    btn.disabled = false;
+    btn.disabled = !CHECKOUT_ENABLED;
   }
 }
 
