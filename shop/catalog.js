@@ -91,6 +91,30 @@ export const PRODUCTS = [
     descEn: 'Sandwich-type patented trefoil pallet for drums and tires — from 16 to 72 drums per 20ft container, with 80% less loading time.',
     specsJa: ['面材2枚（上下）', 'ドラム缶・タイヤ', '積載効率150%UP'], specsEn: ['2 deck boards', 'Drums & tires', '+150% load efficiency'],
     images: ['mitsuba-sand-1', 'mitsuba-sand-2', 'mitsuba-sand-3']
+  },
+  {
+    id: 'mortar-fbm25h', group: 'mortar',
+    nameJa: 'FBM-25H（床タイル圧着工法用モルタル　25kg）', nameEn: 'FBM-25H — Pressure Bonding Mortar, 25 kg',
+    cat: 'MORTAR · FIX3RDs PRESSURE BONDING', badge: 'MORTAR', badgeClass: 'badge-mortar',
+    options: [{ id: 'std', ja: '', en: '', price: 2000 }],
+    unitJa: '袋', unitEn: 'bag',
+    weightKg: 25, sai: 0.3, maxQty: 200, step: 1,
+    descJa: 'フィクサーズボンド。大判セラミックタイルから小型モザイクタイルまで、内外装の床タイルに使える圧着工法用モルタル。軽量設計でクシゴテでも軽く塗り広げられ、安定した接着強度を保ちます。',
+    descEn: 'Fix3RDs Pressure Bonding Mortar for interior and exterior floor tiles, from large-format ceramic to small mosaic. Lightweight and easy to spread with a notched trowel, with stable long-term bond strength.',
+    specsJa: ['25kg／袋', '内・外床', '塗厚3〜10mm', '施工面積1.5〜2.2㎡／袋'], specsEn: ['25 kg / bag', 'Indoor & outdoor floors', '3–10 mm thick', '1.5–2.2 m² / bag'],
+    images: ['mortar-fbm25h-1', 'mortar-fbm25h-2', 'mortar-fbm25h-3']
+  },
+  {
+    id: 'mortar-st35h', group: 'mortar',
+    nameJa: 'ST-35H（ストライビング工法専用モルタル　25kg）', nameEn: 'ST-35H — Striving Method Mortar, 25 kg',
+    cat: 'MORTAR · STRIVING METHOD', badge: 'MORTAR', badgeClass: 'badge-mortar',
+    options: [{ id: 'std', ja: '', en: '', price: 1500 }],
+    unitJa: '袋', unitEn: 'bag',
+    weightKg: 25, sai: 0.3, maxQty: 200, step: 1,
+    descJa: '独自のストライビング工法に対応する床タイル用の改良圧着張りモルタル。専用工具「ストライパー」で均一にならすことで、高精度で効率的な施工と安定した品質を実現します。',
+    descEn: 'Improved pressure-bonding floor mortar for the proprietary Striving method. Leveled evenly with the dedicated “Striper” tool for precise, efficient tiling and consistent quality.',
+    specsJa: ['25kg／袋', 'ストライビング工法専用', '床タイル用'], specsEn: ['25 kg / bag', 'For the Striving method', 'Floor tiles'],
+    images: ['mortar-st35h-1', 'mortar-st35h-2', 'mortar-st35h-3']
   }
 ];
 

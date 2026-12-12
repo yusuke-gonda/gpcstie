@@ -1138,6 +1138,11 @@ body{ font-size:14px; }
 .shop-products{ padding: 40px 48px 120px; background: var(--paper); }
 .shop-products-inner{ max-width: 1500px; margin: 0 auto; }
 .product-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.grp-head{ grid-column: 1 / -1; display:flex; align-items:baseline; gap: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-top: 18px; }
+.grp-head:first-child{ margin-top: 0; }
+.grp-head h2{ margin:0; font-family: var(--serif-jp); font-size: 21px; font-weight: 500; color: var(--navy); letter-spacing:.06em; }
+.grp-lab{ font-family: var(--serif-display); font-style: italic; font-size: 12px; letter-spacing:.3em; color: var(--teal-dark); }
+.badge-mortar{ background: var(--teal-dark); }
 .product-card{ background:#fff; border:1px solid var(--line); position:relative; display:flex; flex-direction:column; overflow:hidden; transition: box-shadow .6s ease, border-color .6s ease, transform .6s ease; }
 .product-card:hover{ box-shadow: 0 26px 56px rgba(11,140,140,.10); border-color: transparent; transform: translateY(-4px); }
 .product-card .product-image{ position:relative; aspect-ratio: 3/2; background: #2b2b2b; overflow:hidden; }
@@ -1296,7 +1301,10 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 const clampQty = (p, v) => Math.max(1, Math.min(p.maxQty, Math.floor(Number(v)) || 1));
 
 /* ---- product cards ---- */
-$('productGrid').innerHTML = PRODUCTS.map(p => `
+const GROUPS = { pallet: ['パレット', 'Pallets', 'PALLETS'], mortar: ['床タイル用モルタル', 'Floor-tile mortar', 'MORTAR'] };
+$('productGrid').innerHTML = PRODUCTS.map((p, i) => (i === 0 || (PRODUCTS[i - 1].group || 'pallet') !== (p.group || 'pallet')) ? groupHead(p.group || 'pallet') + card(p) : card(p)).join('');
+function groupHead(g) { const [ja, en, lab] = GROUPS[g]; return `<div class="grp-head"><span class="grp-lab">${lab}</span><h2>${bi(ja, en)}</h2></div>`; }
+function card(p) { return `
   <article class="product-card" data-id="${p.id}">
     <div class="product-image"><span class="product-badge ${p.badgeClass}">${p.badge}</span>
       <div class="gal" tabindex="0" aria-label="${p.nameJa}の写真">${p.images.map((im, i) => `<img src="/images/shop/${im}.webp" alt="${p.nameJa}（写真${i + 1}）" width="960" height="640" ${i ? 'loading="lazy"' : ''} decoding="async">`).join('')}</div>
@@ -1323,7 +1331,7 @@ $('productGrid').innerHTML = PRODUCTS.map(p => `
         <div class="line-sub"></div>
       </div>
     </div>
-  </article>`).join('');
+  </article>`; }
 
 document.querySelectorAll('#productGrid .product-card').forEach(card => {
   const p = PRODUCTS.find(x => x.id === card.dataset.id);
